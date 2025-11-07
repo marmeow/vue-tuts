@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="">
+
+<!--npx serve -->
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <link rel="icon" href="<%= BASE_URL %>favicon.ico">
+    <title>
+        <%= htmlWebpackPlugin.options.title %>
+    </title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <noscript>
+        <strong>We're sorry but <%= htmlWebpackPlugin.options.title %> doesn't work properly without JavaScript enabled.
+                Please enable it to continue.</strong>
+    </noscript>
+
+    <script type="importmap">
+  {
+    "imports": {
+      "vue": "https://unpkg.com/vue@3/dist/vue.esm-browser.js"
+    }
+  }
+</script>
+    <div id="app">
+        <!--Tu componente ya tiene su propio template, así que elimina el contenido HTML dentro del div#app-->
+    </div>
+
+    <script type="module">
+        /*
+        import { createApp } from 'vue'  -> El que hi havia abans: import { createApp, ref } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js', però com s'han utilitzat els importmaps (a sobre de id=app ja no cal   
+        */
+        // Every Vue application starts by creating a new application instance with the createApp function:
+        import { createApp } from 'vue'
+
+        // import the root component App from a single-file component.
+        //import App from './App.vue'
+        import MyComponent from './my-component.js'
+
+        const app = createApp(MyComponent) // pasar siempre el componente
+
+        // const app = createApp({
+        //   data() {
+        //     return {
+        //       count: 0
+        //     }
+        //   }
+        // })
+
+        app.mount('#app') // Debes crear y montar la app con el componente que has importado (MyComponent):
+    </script>
+    <!-- built files will be auto injected -->
+</body>
+
+</html>
+
+
+
+
+<!--
+
+https://vuejs.org/guide/essentials/template-syntax.html
+https://scrimba.com/learn-vuejs-c09q9jrprp/~05sr?via=vue
+
+-->
