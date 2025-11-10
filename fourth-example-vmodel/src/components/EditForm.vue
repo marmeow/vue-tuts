@@ -1,17 +1,34 @@
+<script setup>
+
+const [name, modifiers] = defineModel('name', { // modifier cap -> capitalize first letter of the name. 
+  set(value) {
+    if(modifiers.cap) {
+      return value.charAt(0).toUpperCase() + value.slice(1)
+    }
+    return value;
+  }
+}); // el valor que surt de defineModel() es comporta de la mateixa manera que ref, pero també funciona per vincular bidireccionalment al fill i al pare. 
+const level = defineModel('level'); 
+const bio = defineModel('bio'); 
+const race = defineModel('race'); 
+const job = defineModel('job'); 
+
+</script>
+
 <template>
   <h3>Edit your character</h3>
   <form>
     <section>
       <label for="name">Name</label>
-      <input type="text" placeholder="Name" id="name" />
+      <input v-model="name" type="text" placeholder="Name" id="name" />
     </section>
     <section>
       <label for="level">Level</label>
-      <input type="number" min="0" placeholder="Level" id="level" />
+      <input v-model="level" type="number" min="0" placeholder="Level" id="level" />
     </section>
     <section>
       <label>Job:</label>
-      <select>
+      <select v-model="job">
         <option value="fighter">Fighter</option>
         <option value="ranger">Ranger</option>
         <option value="sorcerer">Sorcerer</option>
@@ -19,16 +36,16 @@
     </section>
     <section>
       <label>Race:</label>
-      <input type="radio" name="race" id="human" value="human" />
+      <input v-model="race" type="radio" name="race" id="human" value="human" />
       <label for="human">Human</label>
-      <input type="radio" name="race" id="elf" value="elf" />
+      <input v-model="race" type="radio" name="race" id="elf" value="elf" />
       <label for="elf">Elf</label>
-      <input type="radio" name="race" id="orc" value="orc" />
+      <input  v-model="race" type="radio" name="race" id="orc" value="orc" />
       <label for="orc">Orc</label>
     </section>
     <section>
       <label for="bio">Bio</label>
-      <textarea id="bio" rows="3"></textarea>
+      <textarea v-model="bio" id="bio" rows="3"></textarea>
     </section>
   </form>
 </template>

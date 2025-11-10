@@ -36,7 +36,7 @@ const respawn = () => {
     <CardStats :race="race" :bio="bio" />
     <button @click="respawn">Respawn?</button>
   </section>
-  <EditForm />
+  <EditForm v-model:name.trim.cap="name" v-model:level.number="level" v-model:bio="bio" v-model:race="race" v-model:job="job"/>
 </template>
 
 <style scoped>
